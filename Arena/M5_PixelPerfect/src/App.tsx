@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import {
+  ANATOMY_ITEMS,
+  ANATOMY_META,
   ARCHIVE_ITEMS,
   ARCHIVE_META,
   EVOLUTION_META,
@@ -13,6 +15,7 @@ import { TopBar } from './components/TopBar';
 import { HeroSection } from './components/HeroSection';
 import { ArchiveSection } from './components/ArchiveSection';
 import { EvolutionSection } from './components/EvolutionSection';
+import { AnatomySection } from './components/AnatomySection';
 import { LightboxModal } from './components/LightboxModal';
 
 export function App() {
@@ -79,6 +82,14 @@ export function App() {
           variants={EVOLUTION_VARIANTS}
           selectedVariantId={selectedVariantId}
           onSelectVariant={handleSelectVariant}
+        />
+
+        <AnatomySection
+          tag={ANATOMY_META.tag}
+          title={ANATOMY_META.title}
+          hint={ANATOMY_META.hint}
+          items={ANATOMY_ITEMS}
+          onOpenLightbox={handleOpenLightbox}
         />
       </main>
 
