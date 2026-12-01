@@ -15,6 +15,33 @@
   --color-vdo-amber: var(--accent-amber);
 
   --shadow-curtain: 0 -24px 60px rgba(0, 0, 0, 0.75);
+
+  --animate-hero-focus: heroFocus 1.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-hero-content: heroContent 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes heroFocus {
+    0% {
+      opacity: 0;
+      filter: blur(24px) brightness(0.55);
+      transform: scale(1.09);
+    }
+    100% {
+      opacity: 1;
+      filter: blur(0px) brightness(1);
+      transform: scale(1);
+    }
+  }
+
+  @keyframes heroContent {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 }
 
 /* Theme palettes: Obsidian Asphalt (dark) and Fuchs Chalk (light) */

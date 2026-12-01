@@ -15,7 +15,7 @@ export function HeroSection({ hero, onScrollToSection }: HeroSectionProps) {
           onError={(e) => {
             e.currentTarget.src = hero.fallbackImage;
           }}
-          className="w-full h-full object-cover object-center contrast-[1.06]"
+          className="animate-hero-focus w-full h-full object-cover object-center contrast-[1.06] will-change-[transform,filter,opacity]"
         />
         <div
           aria-hidden="true"
@@ -25,7 +25,7 @@ export function HeroSection({ hero, onScrollToSection }: HeroSectionProps) {
 
       <div className="relative z-10 h-screen min-h-[600px] max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-8 sm:pb-12 flex flex-col justify-between text-white pointer-events-none">
         <div className="max-w-4xl">
-          <h1 className="font-display font-extrabold text-4xl sm:text-6xl lg:text-[78px] leading-[0.94] tracking-tight uppercase drop-shadow-md">
+          <h1 className="animate-hero-content [animation-delay:0.95s] font-display font-extrabold text-4xl sm:text-6xl lg:text-[78px] leading-[0.94] tracking-tight uppercase drop-shadow-md">
             <span className="block text-white">{hero.titleLine1}</span>
             <span className="block mt-1">
               {hero.titlePrefix}
@@ -35,13 +35,13 @@ export function HeroSection({ hero, onScrollToSection }: HeroSectionProps) {
         </div>
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 pointer-events-auto">
-          <blockquote className="max-w-xl p-4 sm:p-5 rounded-2xl bg-black/60 backdrop-blur-md border border-white/15 shadow-xl">
+          <blockquote className="animate-hero-content [animation-delay:1.15s] max-w-xl p-4 sm:p-5 rounded-2xl bg-black/60 backdrop-blur-md border border-white/15 shadow-xl">
             <p className="text-sm sm:text-base lg:text-lg font-medium leading-relaxed text-zinc-100 italic">
               {hero.quote}
             </p>
           </blockquote>
 
-          <div className="flex flex-wrap sm:flex-nowrap md:flex-col items-center md:items-end justify-between gap-3">
+          <div className="animate-hero-content [animation-delay:1.3s] flex flex-wrap sm:flex-nowrap md:flex-col items-center md:items-end justify-between gap-3">
             <span className="font-mono text-[10px] sm:text-xs tracking-wider uppercase text-zinc-200 bg-black/55 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/15">
               {hero.credit}
             </span>

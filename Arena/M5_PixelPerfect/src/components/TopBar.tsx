@@ -20,7 +20,7 @@ export function TopBar({
   onScrollToSection,
 }: TopBarProps) {
   return (
-    <header className="fixed top-0 inset-x-0 z-50 nav-glass border-b border-border-hairline transition-colors duration-300">
+    <header className="animate-hero-content [animation-delay:0.8s] fixed top-0 inset-x-0 z-50 nav-glass border-b border-border-hairline transition-colors duration-300">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
         <button
           type="button"
