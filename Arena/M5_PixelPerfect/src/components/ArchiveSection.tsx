@@ -31,16 +31,23 @@ export function ArchiveSection({
   };
 
   return (
-    <section id="archivo">
-      <div>
+    <section
+      id="archivo"
+      className="py-16 sm:py-24 border-b border-border-hairline scroll-mt-16"
+    >
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           tag={tag}
           title={title}
           tagColor="amber"
-          metaSlot={<p>{hint}</p>}
+          metaSlot={
+            <p className="font-mono text-xs uppercase tracking-wider text-text-muted">
+              {hint}
+            </p>
+          }
         />
 
-        <div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
           {primaryItem && (
             <PhotoFrame
               src={primaryItem.src}
@@ -51,11 +58,12 @@ export function ArchiveSection({
               credit={primaryItem.credit}
               accentColor={primaryItem.accentColor}
               size="large"
+              className="lg:col-span-7"
               onClick={() => openItem(primaryItem)}
             />
           )}
 
-          <div>
+          <div className="lg:col-span-5 flex flex-col gap-6 sm:gap-8">
             {secondaryItems.map((item) => (
               <PhotoFrame
                 key={item.id}

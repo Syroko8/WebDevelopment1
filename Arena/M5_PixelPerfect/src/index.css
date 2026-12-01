@@ -1,1 +1,84 @@
 @import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-text-primary: var(--text-primary);
+  --color-text-muted: var(--text-muted);
+  --color-border-hairline: var(--border-hairline);
+  --color-guards-red: var(--accent-red);
+  --color-vdo-amber: var(--accent-amber);
+
+  --shadow-curtain: 0 -24px 60px rgba(0, 0, 0, 0.75);
+}
+
+/* Theme palettes: Obsidian Asphalt (dark) and Fuchs Chalk (light) */
+:root,
+[data-theme="dark"] {
+  --bg-primary: #09090b;
+  --bg-surface: #121216;
+  --bg-elevated: #18181e;
+  --text-primary: #f4f4f6;
+  --text-muted: #9ca3af;
+  --border-hairline: rgba(255, 255, 255, 0.1);
+  --accent-red: #e11d48;
+  --accent-amber: #f59e0b;
+  --glass-bg: rgba(9, 9, 11, 0.76);
+}
+
+[data-theme="light"] {
+  --bg-primary: #f8f8fa;
+  --bg-surface: #ffffff;
+  --bg-elevated: #ececf1;
+  --text-primary: #111114;
+  --text-muted: #4b5563;
+  --border-hairline: rgba(0, 0, 0, 0.12);
+  --accent-red: #be123c;
+  --accent-amber: #b45309;
+  --glass-bg: rgba(248, 248, 250, 0.86);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.nav-glass {
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-hairline);
+  border-radius: 9999px;
+}

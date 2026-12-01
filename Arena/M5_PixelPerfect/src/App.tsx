@@ -69,7 +69,7 @@ export function App() {
         onScrollToSection={handleScrollToSection}
       />
 
-      <main>
+      <main className="relative z-10 bg-bg-primary rounded-t-3xl border-t border-border-hairline shadow-curtain transition-colors duration-300">
         <ArchiveSection
           tag={ARCHIVE_META.tag}
           title={ARCHIVE_META.title}

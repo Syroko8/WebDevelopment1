@@ -23,12 +23,16 @@ export function EvolutionSection({
     variants.find((variant) => variant.id === selectedVariantId) ?? variants[0];
 
   return (
-    <section id="evolucion">
-      <div>
+    <section
+      id="evolucion"
+      className="py-16 sm:py-24 border-b border-border-hairline scroll-mt-16"
+    >
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           tag={tag}
           title={title}
           tagColor="red"
+          layout="wide"
           metaSlot={
             <EvolutionPicker
               variants={variants}
@@ -38,7 +42,7 @@ export function EvolutionSection({
           }
         />
 
-        <div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
           <EvolutionPhoto
             src={activeVariant.img}
             fallbackSrc={activeVariant.fallback}

@@ -18,16 +18,20 @@ export function AnatomySection({
   onOpenLightbox,
 }: AnatomySectionProps) {
   return (
-    <section id="anatomia">
-      <div>
+    <section id="anatomia" className="py-16 sm:py-24 scroll-mt-16">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           tag={tag}
           title={title}
           tagColor="amber"
-          metaSlot={<p>{hint}</p>}
+          metaSlot={
+            <p className="font-mono text-xs uppercase tracking-wider text-text-muted">
+              {hint}
+            </p>
+          }
         />
 
-        <div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
           {items.map((item) => (
             <PhotoFrame
               key={item.id}
