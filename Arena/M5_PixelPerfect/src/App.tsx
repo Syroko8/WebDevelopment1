@@ -6,6 +6,7 @@ import {
   ARCHIVE_META,
   EVOLUTION_META,
   EVOLUTION_VARIANTS,
+  FOOTER_DATA,
   HERO_DATA,
   NAV_ITEMS,
   type LightboxItem,
@@ -16,6 +17,7 @@ import { HeroSection } from './components/HeroSection';
 import { ArchiveSection } from './components/ArchiveSection';
 import { EvolutionSection } from './components/EvolutionSection';
 import { AnatomySection } from './components/AnatomySection';
+import { Footer } from './components/Footer';
 import { LightboxModal } from './components/LightboxModal';
 
 export function App() {
@@ -90,6 +92,12 @@ export function App() {
           hint={ANATOMY_META.hint}
           items={ANATOMY_ITEMS}
           onOpenLightbox={handleOpenLightbox}
+        />
+
+        <Footer
+          summary={FOOTER_DATA.summary}
+          backToTopLabel={FOOTER_DATA.backToTopLabel}
+          onScrollToSection={handleScrollToSection}
         />
       </main>
 
