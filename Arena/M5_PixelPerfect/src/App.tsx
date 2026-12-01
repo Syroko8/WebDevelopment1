@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import {
   ARCHIVE_ITEMS,
   ARCHIVE_META,
+  EVOLUTION_META,
+  EVOLUTION_VARIANTS,
   HERO_DATA,
   NAV_ITEMS,
   type LightboxItem,
@@ -10,10 +12,12 @@ import {
 import { TopBar } from './components/TopBar';
 import { HeroSection } from './components/HeroSection';
 import { ArchiveSection } from './components/ArchiveSection';
+import { EvolutionSection } from './components/EvolutionSection';
 import { LightboxModal } from './components/LightboxModal';
 
 export function App() {
   const [theme, setTheme] = useState<ThemeMode>('dark');
+  const [selectedVariantId, setSelectedVariantId] = useState<string>('32');
   const [lightboxItem, setLightboxItem] = useState<LightboxItem | null>(null);
 
   useEffect(() => {
@@ -22,6 +26,10 @@ export function App() {
 
   const handleToggleTheme = () => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
+
+  const handleSelectVariant = (id: string) => {
+    setSelectedVariantId(id);
   };
 
   const handleOpenLightbox = (item: LightboxItem) => {
@@ -63,6 +71,14 @@ export function App() {
           hint={ARCHIVE_META.hint}
           items={ARCHIVE_ITEMS}
           onOpenLightbox={handleOpenLightbox}
+        />
+
+        <EvolutionSection
+          tag={EVOLUTION_META.tag}
+          title={EVOLUTION_META.title}
+          variants={EVOLUTION_VARIANTS}
+          selectedVariantId={selectedVariantId}
+          onSelectVariant={handleSelectVariant}
         />
       </main>
 
