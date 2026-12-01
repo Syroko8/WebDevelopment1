@@ -1,10 +1,20 @@
 import { useEffect, useState } from 'react';
-import { HERO_DATA, NAV_ITEMS, type ThemeMode } from './data/porscheData';
+import {
+  ARCHIVE_ITEMS,
+  ARCHIVE_META,
+  HERO_DATA,
+  NAV_ITEMS,
+  type LightboxItem,
+  type ThemeMode,
+} from './data/porscheData';
 import { TopBar } from './components/TopBar';
 import { HeroSection } from './components/HeroSection';
+import { ArchiveSection } from './components/ArchiveSection';
+import { LightboxModal } from './components/LightboxModal';
 
 export function App() {
   const [theme, setTheme] = useState<ThemeMode>('dark');
+  const [lightboxItem, setLightboxItem] = useState<LightboxItem | null>(null);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -12,6 +22,14 @@ export function App() {
 
   const handleToggleTheme = () => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
+
+  const handleOpenLightbox = (item: LightboxItem) => {
+    setLightboxItem(item);
+  };
+
+  const handleCloseLightbox = () => {
+    setLightboxItem(null);
   };
 
   const handleScrollToSection = (id: string) => {
@@ -38,7 +56,17 @@ export function App() {
         onScrollToSection={handleScrollToSection}
       />
 
-      <main />
+      <main>
+        <ArchiveSection
+          tag={ARCHIVE_META.tag}
+          title={ARCHIVE_META.title}
+          hint={ARCHIVE_META.hint}
+          items={ARCHIVE_ITEMS}
+          onOpenLightbox={handleOpenLightbox}
+        />
+      </main>
+
+      <LightboxModal item={lightboxItem} onClose={handleCloseLightbox} />
     </>
   );
 }
