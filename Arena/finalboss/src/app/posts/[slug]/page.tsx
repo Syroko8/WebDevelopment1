@@ -3,6 +3,7 @@ import Link from "next/link";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import type { Post } from "@/lib/posts";
+import DeletePostButton from "@/components/DeletePostButton";
 
 export const dynamic = "force-dynamic";
 
@@ -78,6 +79,7 @@ export default async function PostDetailPage({ params }: Props) {
         >
           &larr; Back to posts
         </Link>
+        <DeletePostButton id={post.id} redirectToList />
       </div>
     </article>
   );
